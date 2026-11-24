@@ -1,50 +1,48 @@
 #include <iostream>
 #include "MATHUTIL.h"
-
 using namespace std;
 
 int main() {
-    char op;
-    char retry;
-    double num1, num2;
+	int choice;
+	char again;
 
-    do {
-        cout << "Enter the OPERATOR (+, -, , /): ";
-        cin >> op;
+	do {
+		cout << "1. Add\n2. Subtract\n3. Multiply\n4. Divide\n5. Exit\n";
+		cout << "Enter your choice: ";
+		cin >> choice;
 
-        cout << "Enter number 1: ";
-        cin >> num1;
+		if (choice == 5) {
+			cout << "Exit" << endl;
+			break;
+		}
 
-        cout << "Enter number 2: ";
-        cin >> num2;
+		if (choice < 1 || choice > 4) {
+			cout << "Invalid choice!" << endl;
+			continue;
+		}
 
-        cout << "Result: ";
-        if (op == '+') {
-            cout << add2Numbers(num1, num2) << endl;
-        }
-        else if (op == '-') {
-            cout << sub2Numbers(num1, num2) << endl;
-        }
-        else if (op == '*') {
-            cout << mul2Numbers(num1, num2) << endl;
-        }
-        else if (op == '/') {
-            if (num2 == 0) {
-                cout << "Error: cannot divide by zero." << endl;
-            }
-            else {
-                cout << div2Numbers(num1, num2) << endl;
-            }
-        }
-        else {
-            cout << "Error: invalid operator." << endl;
-        }
+		cout << "Enter two numbers: ";
+		int num1, num2;
+		cin >> num1 >> num2;
 
-        cout << "\nCalculate again? (y/n): ";
-        cin >> retry;
+		if (choice == 1) {
+			cout << "Result: " << addNumbers(num1, num2) << endl;
+		}
+		else if (choice == 2) {
+			cout << "Result: " << minusNumbers(num1, num2) << endl;
+		}
+		else if (choice == 3) {
+			cout << "Result: " << multiplyNumbers(num1, num2) << endl;
+		}
+		else if (choice == 4) {
+			cout << "Result: " << divideNumbers(num1, num2) << endl;
+		}
 
-    } while (retry == 'y' || retry == 'Y');
+		cout << "Do you want to perform another operation? (y/n): ";
+		cin >> again;
 
-    cout << "Goodbye!" << endl;
-    return 0;
+	} while (again == 'y' || again == 'Y');
+
+	cout << "Goodbye!" << endl;
+	return 0;
 }
