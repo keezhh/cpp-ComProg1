@@ -2,6 +2,7 @@
 #include <iomanip>
 #include <string>
 #include <limits>
+#include <ctime>
 #include "salessystem.h"
 using namespace std;
 
@@ -28,6 +29,8 @@ int productCount = 11;
 CartItem cart[MAX_CART];
 int cartCount = 0;
 
+string cashierName = "";
+
 int readInt(){
     int x;
     while (!(cin >> x)){
@@ -50,10 +53,24 @@ int getValidPass(){
 bool checkCredential(int inputID, int inputPass){
     const int validID = 1001;
     const int validPass = 1234;
-
-    return (inputID == validID && inputPass == validPass);
+    
+    if (inputID == validID && inputPass == validPass){
+        cashierName = "Juan Dela Cruz";
+        return true;
+    }
+    return false;
 }
 
+double readDouble(){
+    double x;
+    while (!(cin >> x)){
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid input. Numbers only: ";
+    }
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    return x;
+}
 
 static void showProducts(int category){
     int number = 1;
@@ -102,7 +119,9 @@ static void showRiceMeal(double &totalAmount){
     string flavorName;
 
     do {
-        cout << "\n============= RICE MEAL =============\n";
+        cout << "=========================================\n";
+        cout << "                 RICE MEAL               \n";
+        cout << "=========================================\n\n";
         showProducts(1);
         cout << "Enter your choice: ";
         choice = readInt();
@@ -182,7 +201,9 @@ static void showTopper(double &totalAmount){
     int quantity;
 
     do {
-        cout << "\n=== TOPPERS ===\n";
+        cout << "=========================================\n";
+        cout << "                  TOPPERS                \n";
+        cout << "=========================================\n\n";
         showProducts(2);
         cout << "Enter your choice: ";
         choice = readInt();
@@ -239,7 +260,9 @@ static void showPancitCanton(double &totalAmount){
     
     do {
 
-        cout << "\n=== PANCIT CANTON ===\n";
+        cout << "=========================================\n";
+        cout << "               PANCIT CANTON             \n";
+        cout << "=========================================\n\n";
         showProducts(3);
         cout << "Enter your choice: ";
         choice = readInt();
@@ -317,7 +340,9 @@ static void showDrinks(double &totalAmount){
 
     do {
 
-        cout << "\n=== DRINKS ===\n";
+        cout << "=========================================\n";
+        cout << "                  DRINKS                 \n";
+        cout << "=========================================\n\n";
         showProducts(4);
         cout << "Enter your choice: ";
         choice = readInt();
@@ -372,7 +397,9 @@ static void showSnack(double &totalAmount){
     
     do {
 
-        cout << "\n=== SNACK ===\n";
+        cout << "=========================================\n";
+        cout << "                  SNACK                  \n";
+        cout << "=========================================\n\n";
         showProducts(5);
         cout << "Enter your choice: ";
         choice = readInt();
@@ -447,7 +474,9 @@ static void showSnack(double &totalAmount){
 void showProduct(double &totalAmount){
     int choice;
     do {
-        cout << "\n=== PRODUCTS ===\n";
+        cout << "\n=========================================\n";
+        cout << "                  PRODUCTS                 \n";
+        cout << "===========================================\n\n";
         cout << "1. Rice Meal\n";
         cout << "2. Toppers\n";
         cout << "3. Pancit Canton\n";
@@ -500,14 +529,16 @@ static void viewCart(){
          << "  = P" << cart[i].price * cart[i].quantity << '\n';
         totalAmount += cart[i].price * cart[i].quantity;
 
-        cout << "Total: " << totalAmount;
     }
+    cout << "Total: " << totalAmount;
 }
 
 static void voidItem(){
     int n;
 
-    cout << "\n=== VOID ITEM ===\n";
+    cout << "\n=========================================\n";
+    cout << "                VOID ITEM                \n";
+    cout << "=========================================\n\n";
     if (cartCount == 0){
         cout << "Cart is empty. Nothing to void.\n";
         return;
@@ -550,19 +581,175 @@ cout << "Voided: " << voidQty << "x " << cart[i].name << '\n';
     }
 }
 
+static void checkout(){
+    int method;
+    double paid;
+    double change = 0.0;
+    string methodName;
+
+    cout << "\n=== CHECKOUT ===\n";
+    if (cartCount == 0){
+        cout << "Cart is empty.\n";
+        return;
+    }
+    double totalAmount = 0.0;
+    for (int i = 0; i < cartCount; i++){
+        totalAmount += cart[i].price * cart[i].quantity;
+    }
+
+    viewCart();
+
+    cout << "\n=========================================\n";
+    cout << "              PAYMENT METHOD             \n";
+    cout << "=========================================\n\n";
+    cout << "1. Cash \n";
+    cout << "2. Card \n";
+    cout << "0. Cancel \n\n";
+    cout << "Enter method: ";
+    method = readInt();
+
+    if (method == 0){
+        return; 
+    }
+    else if (method == 1){
+        cout << "Enter cash amount: ";
+        paid = readDouble();
+        if (paid < totalAmount){
+            cout << "Not enough cash.\n";
+            return;
+        }
+        else {
+            methodName = "Cash";
+            change = paid - totalAmount;
+        }
+    }
+    else if (method == 2){
+        methodName = "Card";
+        paid = totalAmount;
+        
+    }
+    else {
+        cout << "Invalid payment method.";
+        return;
+    }
+
+    time_t now = time(0);
+    char dateText[30];
+    strftime(dateText, sizeof(dateText), "%Y-%m-%d %H:%M:%S", localtime(&now)); 
+    
+    cout << "\n==================================================\n";
+    cout << "                  GOODBITES RECEIPT\n";
+    cout << "==================================================\n";
+    cout << "Date    : " << dateText << '\n';
+    cout << "Cashier : " << cashierName << '\n';
+    cout << "--------------------------------------------------\n";
+    for (int i = 0; i < cartCount; i++){
+        cout << i + 1 << ". " << cart[i].name;
+
+        if (cart[i].flavor != ""){
+            cout << " (" << cart[i].flavor << ")";
+        }
+        cout << "  x" << cart[i].quantity
+            << "  P" << cart[i].price
+            << "  = P" << cart[i].price * cart[i].quantity << '\n'; 
+    }
+ cout << "--------------------------------------------------\n";
+    cout << "Payment : " << method << '\n';
+    cout << "Paid    : P" << paid << '\n';
+    cout << "Change  : P" << change << '\n';
+    cout << "==================================================\n";
+    cout << "             THANK YOU, COME AGAIN!\n";
+    cout << "==================================================\n\n";
+
+    cartCount = 0;
+}
+
+static void inventory(){
+    int choice;
+    int amount;
+    int n;
+
+    cout << "\n=========================================\n";
+    cout << "                INVENTORY                \n";
+    cout << "=========================================\n\n";
+    for (int i = 0; i < productCount; i++){
+        cout << i + 1 << ". [" << products[i].code << "] "
+         << left << setw(34) << products[i].name
+         << "Stock: " << products[i].stock << '\n';
+    }
+
+    cout << "Enter product number: (0 to cancel)";
+    n = readInt();
+
+    if (n == 0){
+        return;
+    }
+
+    if (n < 1 || n > productCount){
+        cout << "Invalid product number.\n";
+        return;
+    }
+
+    int i = n - 1;
+
+    cout << "1. Add stock\n";
+    cout << "2. Reduce stock\n";
+    cout << "0. Cancel\n";
+    cout << "Enter choice: ";
+    choice = readInt();
+
+    switch(choice){
+        case 1: 
+            cout << "Enter amount: ";
+            amount = readInt();
+            if (amount <= 0){
+                cout << "Amount must be more than 0.\n";
+                return;
+            }
+            products[i].stock += amount;
+            cout << "Updated: " << products[i].name << " now has "
+                 << products[i].stock << " in stock.\n";
+            break;
+        case 2: 
+            cout << "Enter amount: ";
+            amount = readInt();
+            if (amount <= 0){
+                cout << "Amount must be more than 0.\n";
+                return;
+            }
+            if (amount > products[i].stock){
+                cout << "Cannot reduce below 0.\n";
+                return;
+            }
+            products[i].stock -= amount;
+            cout << "Updated: " << products[i].name << " now has "
+                 << products[i].stock << " in stock.\n";
+            break;
+        case 0:
+            break;
+        default:
+            cout << "Invalid choice. Try again.\n";
+    }
+
+
+
+
+}
 
 void displayMenu(double &totalAmount){
     int choice;
 
     do {
 
-        cout << "\n=== MAIN MENU ===\n";
+        cout << "\n=========================================\n";
+        cout << "                MAIN MENU                \n";
+        cout << "=========================================\n\n";
         cout << "1. Products\n";
         cout << "2. View Cart\n";
         cout << "3. Void Item\n";
         cout << "4. Checkout\n";
         cout << "5. Inventory\n";
-        cout << "0. Exit\n";
+        cout << "0. Exit\n\n";
         cout << "Select option: ";
         choice = readInt();
 
@@ -576,6 +763,17 @@ void displayMenu(double &totalAmount){
         case 3:
             voidItem();
             break;
+        case 4:
+            checkout();
+            break;
+        case 5:
+            inventory();
+            break;
+        case 0:
+            cout << "Exiting...\n";
+            break;
+        default:
+            cout << "Invalid choice. Try again.\n";
         }
     } while (choice != 0);
 }
