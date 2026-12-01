@@ -9,11 +9,11 @@ int main(){
     double totalAmount = 0.0;
 
     while (!loggedIn){
-        cout << "==============================\n";
-        cout << "     WELCOME TO GOODBITES !   \n";
-        cout << "==============================\n\n";
+        cout << "=========================================\n";
+        cout << "           WELCOME TO GOODBITES !        \n";
+        cout << "=========================================\n\n";
 
-        cout << "Login\n";
+        cout << "Login\n\n";
 
         cout << "User ID: ";
         inputID = getValidID();
@@ -24,19 +24,19 @@ int main(){
         loggedIn = checkCredential(inputID, inputPass);
 
         if (loggedIn){
-            cout << "Login successfully\n\n";
+            cout << "Login successfully!\n\n";
         }
         else {
             cout << "Incorrect User ID or Password. Try again\n\n";
         }
     }
 
-    cout << "==============================\n";
-    cout << "        GOODBITES MENU        \n";
-    cout << "==============================\n";
+    cout << "=========================================\n";
+    cout << "               GOODBITES MENU            \n";
+    cout << "=========================================\n";
 
     displayMenu(totalAmount);
 
-   
+    cout << "Thank you! Come again.";
     return 0;
 }
