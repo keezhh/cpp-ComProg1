@@ -3,29 +3,69 @@
 #include <string>
 #include <limits>
 #include <ctime>
-#include "salessystem.h"
+#include "saleSystem.h"
 using namespace std;
 
 Product products[MAX_PRODUCTS] = {
-    {"01RM", "1pc. Flavored Chicken w/Rice",     59.00, 20, 1, true},
-    {"02RM", "2pcs.Plain Chicken Unli Rice",     79.00, 20, 1, false},
+    {"01RM", "1pc. Flavored Chicken w/Rice",      59.00, 20, 1, true},
+    {"02RM", "2pcs.Plain Chicken Unli Rice",      79.00, 20, 1, false},
     {"03RM", "2pcs. Flavored Chicken Unli Rice",  89.00, 20, 1, true},
+    {"04RM", "1pc. Plain Chicken w/Rice",         49.00, 20, 1, false},
+    {"05RM", "Chicken Sisig w/Rice",              69.00, 20, 1, false},
+    {"06RM", "Pork Sisig w/Rice",                 75.00, 20, 1, false},
+    {"07RM", "Sweet & Sour Pork w/Rice",          75.00, 20, 1, false},
+    {"08RM", "Crispy Liempo w/Rice",              85.00, 20, 1, false},
+    {"09RM", "Beef Tapa w/Rice & Egg",            89.00, 20, 1, false},
+    {"10RM", "Bangsilog Rice Meal",               79.00, 20, 1, false},
 
     {"01TP", "Chicken Flakes Adobo w/Rice",      49.00, 20, 2, false},
     {"02TP", "Hotdog w/Rice",                    39.00, 20, 2, false},
     {"03TP", "Egg w/ Rice",                      39.00, 20, 2, false},
+    {"04TP", "Tocino w/Rice",                    49.00, 20, 2, false},
+    {"05TP", "Longganisa w/Rice",                49.00, 20, 2, false},
+    {"06TP", "Shanghai Rolls w/Rice",            45.00, 20, 2, false},
+    {"07TP", "Siomai w/Rice",                    45.00, 20, 2, false},
+    {"08TP", "Tuna Sisig w/Rice",                55.00, 20, 2, false},
+    {"09TP", "Spam w/Rice",                      55.00, 20, 2, false},
+    {"10TP", "Corned Beef w/Rice",               55.00, 20, 2, false},
 
     {"01PC", "Pancit Canton",                    30.00, 20, 3, true},
+    {"02PC", "Pancit Canton w/Egg",              42.00, 20, 3, true},
+    {"03PC", "Pancit Canton w/Siomai",           48.00, 20, 3, true},
+    {"04PC", "Pancit Canton w/Hotdog",           45.00, 20, 3, true},
+    {"05PC", "Pancit Canton w/Shanghai",         48.00, 20, 3, true},
+    {"06PC", "Pancit Canton w/Egg & Siomai",     60.00, 20, 3, true},
+    {"07PC", "Pancit Canton w/Egg & Hotdog",     57.00, 20, 3, true},
+    {"08PC", "Pancit Canton Overload",           75.00, 20, 3, true},
+    {"09PC", "Double Pancit Canton",             55.00, 20, 3, true},
+    {"10PC", "Double Pancit Canton w/Egg",       67.00, 20, 3, true},
 
     {"01DR", "1.5L Coke",                        80.00, 20, 4, false},
     {"02DR", "Regular Coke",                     25.00, 20, 4, false},
+    {"03DR", "Coke Zero",                        25.00, 20, 4, false},
+    {"04DR", "Sprite Regular",                   25.00, 20, 4, false},
+    {"05DR", "Royal Tru-Orange",                 25.00, 20, 4, false},
+    {"06DR", "Iced Tea Glass",                   29.00, 20, 4, false},
+    {"07DR", "Blue Lemonade",                    35.00, 20, 4, false},
+    {"08DR", "Bottled Water",                    20.00, 20, 4, false},
+    {"09DR", "Iced Coffee",                      45.00, 20, 4, false},
+    {"10DR", "Chocolate Milkshake",              49.00, 20, 4, false},
 
+ 
     {"01SN", "French Fries (Plain)",             29.00, 20, 5, false},
     {"02SN", "French Fries (Flavored)",          39.00, 20, 5, true},
+    {"03SN", "Cheese Sticks (5pcs)",             35.00, 20, 5, false},
+    {"04SN", "Lumpiang Shanghai (6pcs)",         45.00, 20, 5, false},
+    {"05SN", "Steamed Siomai (4pcs)",            39.00, 20, 5, false},
+    {"06SN", "Fried Siomai (4pcs)",              39.00, 20, 5, false},
+    {"07SN", "Kikiam Skewers (3pcs)",            35.00, 20, 5, false},
+    {"08SN", "Fishball Cup",                     25.00, 20, 5, false},
+    {"09SN", "Chicken Nuggets (6pcs)",           55.00, 20, 5, false},
+    {"10SN", "Nachos Supreme",                   59.00, 20, 5, false}
     
 
 };
-int productCount = 11;
+int productCount = 50;
 CartItem cart[MAX_CART];
 int cartCount = 0;
 
@@ -73,20 +113,18 @@ double readDouble(){
 }
 
 static void showProducts(int category){
-    int number = 1;
 
     cout << fixed << setprecision(2);
 
     for (int i = 0; i < productCount; i++){
         if (products[i].category == category){
-            cout << number << ". [" << products[i].code << "] "
+            cout << "[" << products[i].code << "] "
                  << left << setw(34) << products[i].name
                  << "P" << right << setw(6) << products[i].price
                  << "  Stock: " << products[i].stock << '\n';
-            number++;
         }
     }
-    cout << "0. Exit\n";
+    cout << "[0]    Exit\n\n";
 }
 static int findProduct(int category, int choice){
     int number = 1;
@@ -103,12 +141,14 @@ static int findProduct(int category, int choice){
 }
 
 static void flavors(){
-    cout << "\n=== FLAVORS ===\n";
-    cout << "1. Honey Glaze\n";
-    cout << "2. Teriyaki\n";
-    cout << "3. Buffalo\n";
-    cout << "4. Sriracha\n\n";
-    cout << "0. Cancel\n";
+    cout << "\n=========================================\n";
+    cout << "                  FLAVORS                 \n";
+    cout << "=========================================\n\n";
+    cout << "[01] Honey Glaze\n";
+    cout << "[02] Teriyaki\n";
+    cout << "[03] Buffalo\n";
+    cout << "[04] Sriracha\n";
+    cout << "[0]  Cancel\n";
 }
 
 static void showRiceMeal(double &totalAmount){
@@ -477,13 +517,13 @@ void showProduct(double &totalAmount){
         cout << "\n=========================================\n";
         cout << "                  PRODUCTS                 \n";
         cout << "===========================================\n\n";
-        cout << "1. Rice Meal\n";
-        cout << "2. Toppers\n";
-        cout << "3. Pancit Canton\n";
-        cout << "4. Drinks\n";
-        cout << "5. Snacks\n";  
-        cout << "0. Exit\n";
-        cout << "Select category: ";
+        cout << "[01] Rice Meal\n";
+        cout << "[02] Toppers\n";
+        cout << "[03] Pancit Canton\n";
+        cout << "[04] Drinks\n";
+        cout << "[05] Snacks\n";  
+        cout << "[0]  Exit\n";
+        cout << "\nSelect category: ";
         choice = readInt();
 
         switch (choice){
@@ -511,7 +551,9 @@ void showProduct(double &totalAmount){
 }
 
 static void viewCart(){
-    cout << "\n=== YOUR CART ===\n";
+    cout << "\n=========================================\n";
+    cout << "                 YOUR CART                 \n";
+    cout << "=========================================\n\n";
     if (cartCount == 0){
         cout << "Cart is empty.\n";
         return;
@@ -519,19 +561,29 @@ static void viewCart(){
 
     double totalAmount = 0.0;
 
+    cout << left << setw(30) << "Item"
+        << right << setw(25) << "Qty"
+        << setw(25) << "Price"
+        << setw(15) << "Total";
+
+    cout << "\n----------------------------------------------------------------------------\n";
+
     for (int i = 0; i < cartCount; i++){
-        cout << i + 1 << ". " << cart[i].name;
+        cout << "[" << i + 1 << "] "
+        << left << setw(30) << cart[i].name;
         if (cart[i].flavor != ""){
-            cout << " (" << cart[i].flavor << ")";
+            cout << "("<< cart[i].flavor <<")";
         }
-        cout << "  x" << cart[i].quantity
-         << "  P" << cart[i].price
-         << "  = P" << cart[i].price * cart[i].quantity << '\n';
+        cout << right << setw(25) << cart[i].quantity 
+            << right << setw(15) << "P" << cart[i].price
+            << "P" << cart[i].price * cart[i].quantity << '\n';
         totalAmount += cart[i].price * cart[i].quantity;
 
     }
     cout << "Total: " << totalAmount;
 }
+
+
 
 static void voidItem(){
     int n;
@@ -635,7 +687,9 @@ static void checkout(){
 
     time_t now = time(0);
     char dateText[30];
-    strftime(dateText, sizeof(dateText), "%Y-%m-%d %H:%M:%S", localtime(&now)); 
+    tm localTime = {};
+	localTime = *localtime(&now);
+    strftime(dateText, sizeof(dateText), "%Y-%m-%d %H:%M:%S", &localTime); 
     
     cout << "\n==================================================\n";
     cout << "                  GOODBITES RECEIPT\n";
@@ -744,13 +798,13 @@ void displayMenu(double &totalAmount){
         cout << "\n=========================================\n";
         cout << "                MAIN MENU                \n";
         cout << "=========================================\n\n";
-        cout << "1. Products\n";
-        cout << "2. View Cart\n";
-        cout << "3. Void Item\n";
-        cout << "4. Checkout\n";
-        cout << "5. Inventory\n";
-        cout << "0. Exit\n\n";
-        cout << "Select option: ";
+        cout << "[01] Products\n";
+        cout << "[02] View Cart\n";
+        cout << "[03] Void Item\n";
+        cout << "[04] Checkout\n";
+        cout << "[05] Inventory\n";
+        cout << "[0]  Exit\n";
+        cout << "\nSelect option: ";
         choice = readInt();
 
         switch(choice){
