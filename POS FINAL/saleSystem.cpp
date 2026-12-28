@@ -4,6 +4,8 @@
 #include <string>
 #include <limits>
 #include <ctime>
+#include <conio.h>
+#include <cstdlib>
 #include "saleSystem.h"
 using namespace std;
 
@@ -74,7 +76,7 @@ string cashierName = "";
 
 int readInt() {
     int x;
-    while (!(cin >> x)) {
+    while (!(cin >> x) || cin.peek() != '\n') {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
         cout << "Invalid input. Numbers only: ";
@@ -94,7 +96,25 @@ string getValidID() {
 }
 
 int getValidPass() {
-    return readInt();
+    char password[20];
+    char ch;
+    int i = 0;
+    while ((ch = _getch()) != '\r') {
+		if (ch == '\b') {
+			if (i > 0) {
+				cout << "\b \b";
+				i--;
+			}
+		}
+		else if (i < 19) {
+			password[i] = ch;
+			i++;
+			cout << '*';
+		}
+	}
+
+	password[i] = '\0';
+    return atoi(password);
 }
 
 bool checkCredential(std::string inputID, int inputPass) {
@@ -110,7 +130,7 @@ bool checkCredential(std::string inputID, int inputPass) {
 
 double readDouble() {
     double x;
-    while (!(cin >> x)) {
+    while (!(cin >> x) || cin.peek() != '\n') {
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
         cout << "Invalid input. Numbers only: ";
